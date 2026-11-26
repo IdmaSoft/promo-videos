@@ -1,0 +1,24 @@
+{
+  "name": "promo-videos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Promo videos for IdmaSoft apps, made with Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:gotita:es": "remotion render Gotita-es-419 out/gotita-es-419.mp4",
+    "render:gotita:en": "remotion render Gotita-en-US out/gotita-en-US.mp4",
+    "render:gotita": "npm run render:gotita:es && npm run render:gotita:en"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.547",
+    "@remotion/google-fonts": "^4.0.547",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.547",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
