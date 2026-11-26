@@ -4,9 +4,11 @@ Light, warm pop loop: F - C - Dm - Bb at 104 BPM, marimba-like arpeggio, soft pa
 bass, soft kick and shaker. Intro without drums, ending on a held F chord.
     pip install numpy
     python scripts/gotita/music.py
-Writes public/gotita/music/gotita-theme.wav (44.1 kHz stereo, 40.5 s).
+    python scripts/gotita/music.py 34.5   # length in seconds (video length + 0.5)
+Writes public/gotita/music/gotita-theme.wav (44.1 kHz stereo).
 """
 import pathlib
+import sys
 import wave
 
 import numpy as np
@@ -15,7 +17,7 @@ SR = 44100
 BPM = 104
 BEAT = 60 / BPM
 BAR = 4 * BEAT
-LENGTH = 40.5
+LENGTH = float(sys.argv[1]) if len(sys.argv) > 1 else 34.5
 N = int(SR * LENGTH)
 rng = np.random.default_rng(7)
 

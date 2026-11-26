@@ -27,6 +27,7 @@ import {
   narrationLengths,
   narrationStarts,
   officialBadge,
+  phoneClips,
   shots,
   sounds,
   Voice,
@@ -86,9 +87,7 @@ const PhoneStage: React.FC<{ lang: Lang }> = ({ lang }) => {
   const enter = useEnter(0, 16);
   const total = shots.privacy.to - shots.question.from;
   const exit = interpolate(frame, [total - 12, total], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const tour = asset(`clips/${lang}-tour.mp4`);
-  const welcome = asset(`clips/${lang}-welcome.mp4`);
-  const rel = (s: { from: number }) => s.from - shots.question.from;
+
   return (
     <AbsoluteFill>
       <div
@@ -101,25 +100,11 @@ const PhoneStage: React.FC<{ lang: Lang }> = ({ lang }) => {
         }}
       >
         <PhoneFrame screenWidth={SCREEN_W}>
-          {/* Shots 2-4: tour 0 → 16.7 in one take (the first 4.7 s slowed a little to fill shots 2-3) */}
-          <Sequence from={0} durationInFrames={rel(shots.measure)}>
-            <Clip src={tour} trimBefore={0} playbackRate={141 / 150} />
-          </Sequence>
-          <Sequence from={rel(shots.measure)} durationInFrames={len(shots.measure)}>
-            <Clip src={tour} trimBefore={141} />
-          </Sequence>
-          {/* Shot 5: tour 20 → 26 (result) */}
-          <Sequence from={rel(shots.result)} durationInFrames={len(shots.result)}>
-            <Clip src={tour} trimBefore={600} />
-          </Sequence>
-          {/* Shot 6: tour 28.8 → 35.8 (My showers, scrolling) */}
-          <Sequence from={rel(shots.history)} durationInFrames={len(shots.history)}>
-            <Clip src={tour} trimBefore={864} />
-          </Sequence>
-          {/* Shot 7: welcome ~6.9 → 9.9, the padlock page, slowed to fill 4 s */}
-          <Sequence from={rel(shots.privacy)} durationInFrames={len(shots.privacy)}>
-            <Clip src={welcome} trimBefore={207} playbackRate={0.75} />
-          </Sequence>
+          {phoneClips.map((c, i) => (
+            <Sequence key={i} from={c.from - shots.question.from} durationInFrames={c.to - c.from}>
+              <Clip src={asset(`clips/${lang}-${c.clip}.mp4`)} trimBefore={c.trimBefore} playbackRate={c.playbackRate} />
+            </Sequence>
+          ))}
         </PhoneFrame>
       </div>
     </AbsoluteFill>

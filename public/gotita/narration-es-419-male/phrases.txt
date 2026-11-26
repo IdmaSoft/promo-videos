@@ -2,7 +2,7 @@ Voice: es-MX-JorgeNeural (rate +10%, pitch +4Hz)
 1: ¡Gotita, cada gota cuenta!
 2: ¿Cuánta agua usas en la ducha?
 3: ¡Calibra una vez y toca Empezar!
-4: Gotita escucha el agua y cuenta solo el tiempo con agua.
+4: Escucha la ducha y cuenta solo el tiempo con agua.
 5: Y cada vez que cierras, la gota te dice cuánta te queda.
 6: ¡Gana puntos, rachas y niveles, y mira cuánta agua ahorras!
 7: Sin cuentas y sin grabar audio.
