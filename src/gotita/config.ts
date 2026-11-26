@@ -24,11 +24,13 @@ export const colors = {
 };
 
 /**
- * Optional background music (path inside public/). null = no music.
- * Record its source and license in public/gotita/music/LICENSE.txt.
+ * Background music (path inside public/). null = no music.
+ * Its source and license: public/gotita/music/LICENSE.txt.
  */
-export const musicFile: string | null = null;
-export const musicVolume = 0.18;
+export const musicFile: string | null = "gotita/music/gotita-theme.wav";
+export const musicVolume = 0.32;
+/** Music volume while someone speaks (narrator or drop). */
+export const musicDuckedVolume = 0.1;
 
 /** Google's official Play badge per language (path inside public/). null = text pill. */
 export const officialBadge: Record<Lang, string | null> = {
@@ -51,13 +53,30 @@ export const shots = {
   outro: { from: 1110, to: 1200 }, // 8: icon + title + store
 };
 
-/** Absolute frames for sounds. */
+/** Absolute frames for the drop's voice and the chime. */
 export const sounds = {
-  intro: 180, // voice 1 at "Empezar"
-  leftMinutes: 408, // voice 2 during the pause (tour ~10.3)
+  leftMinutes: 408, // drop voice 2 during the pause (tour ~10.3)
+  leftMinutesLen: 70,
   madeItChime: 615, // celebration appears (tour 20.5)
-  madeItVoice: 639,
+  madeItVoice: 639, // drop voice 5
+  madeItVoiceLen: 130,
 };
+
+/**
+ * Narrator lines: public/gotita/narration-<lang>/<n>.mp3 (scripts/gotita/narration.py).
+ * `at` = start frame; `len` = frames until the speech ends (longest of both languages), used to duck the music.
+ * They sit in the gaps of the drop's voice (408-478 and 615-769).
+ */
+export const narration = [
+  { at: 12, len: 73 }, // 1 Gotita. Cada gota cuenta.
+  { at: 99, len: 53 }, // 2 ¿Cuánta agua usas en la ducha?
+  { at: 180, len: 66 }, // 3 Calibra una vez y toca Empezar.
+  { at: 255, len: 96 }, // 4 Escucha el agua...
+  { at: 483, len: 100 }, // 5 Cada vez que cierras...
+  { at: 780, len: 117 }, // 6 Gana puntos...
+  { at: 996, len: 78 }, // 7 Sin cuentas. No graba audio.
+  { at: 1119, len: 74 }, // 8 Gotita. Ya en Google Play.
+];
 
 type Copy = {
   name: string;

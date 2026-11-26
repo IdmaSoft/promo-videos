@@ -1,0 +1,11 @@
+Narrator voice (narration-es-419/, narration-en-US/)
+=====================================================
+
+Made with edge-tts (Microsoft neural voices through the Edge "Read aloud" service):
+- es-419: es-CO-GonzaloNeural
+- en-US:  en-US-AndrewNeural
+Script and text: scripts/gotita/narration.py (python scripts/gotita/narration.py).
+
+Before publishing, confirm the license for commercial use. The safe route is to generate the same
+lines with the same voices through Azure AI Speech (paid, commercial use allowed), or record a human voice,
+and replace the MP3 files with the same names.

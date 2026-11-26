@@ -1,0 +1,9 @@
+Music for the Gotita promo video
+================================
+
+Track:   gotita-theme.wav
+Source:  original, synthesized from code in this repository (scripts/gotita/music.py).
+         No samples, loops or third-party recordings were used.
+Author:  IdmaSoft
+License: owned by IdmaSoft; free to use in IdmaSoft videos, store listings and ads.
+Regenerate: pip install numpy && python scripts/gotita/music.py

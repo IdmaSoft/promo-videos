@@ -21,8 +21,10 @@ import {
   fontFamily,
   Lang,
   LANGS,
+  musicDuckedVolume,
   musicFile,
   musicVolume,
+  narration,
   officialBadge,
   shots,
   sounds,
@@ -239,6 +241,22 @@ const Footnote: React.FC<{ text: string; duration: number }> = ({ text, duration
   );
 };
 
+/* ---------- Music ducking: lower the music while the narrator or the drop speaks ---------- */
+const speech: [number, number][] = [
+  ...narration.map((n): [number, number] => [n.at, n.at + n.len]),
+  [sounds.leftMinutes, sounds.leftMinutes + sounds.leftMinutesLen],
+  [sounds.madeItChime, sounds.madeItVoice + sounds.madeItVoiceLen],
+];
+const musicVolumeAt = (f: number) => {
+  const duck = Math.max(
+    0,
+    ...speech.map(([a, b]) =>
+      interpolate(f, [a - 8, a, b, b + 12], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+    ),
+  );
+  return musicVolume - (musicVolume - musicDuckedVolume) * duck;
+};
+
 /* ---------- The whole video ---------- */
 export const GotitaPromo: React.FC<Props> = ({ lang }) => {
   const c = copy[lang];
@@ -300,10 +318,13 @@ export const GotitaPromo: React.FC<Props> = ({ lang }) => {
         <Outro lang={lang} />
       </Sequence>
 
-      {/* Sound */}
-      <Sequence from={sounds.intro} name="Voice: intro">
-        <Audio src={asset(`voice-${lang}/1-intro.wav`)} />
-      </Sequence>
+      {/* Sound: narrator */}
+      {narration.map((n, i) => (
+        <Sequence key={i} from={n.at} name={`Narrator ${i + 1}`}>
+          <Audio src={asset(`narration-${lang}/${i + 1}.mp3`)} />
+        </Sequence>
+      ))}
+      {/* Sound: the drop and the chime */}
       <Sequence from={sounds.leftMinutes} name="Voice: 3 minutes left">
         <Audio src={asset(`voice-${lang}/2-left-3-minutes.wav`)} />
       </Sequence>
@@ -313,7 +334,7 @@ export const GotitaPromo: React.FC<Props> = ({ lang }) => {
       <Sequence from={sounds.madeItVoice} name="Voice: made it">
         <Audio src={asset(`voice-${lang}/5-end-made-it.wav`)} />
       </Sequence>
-      {musicFile ? <Audio src={staticFile(musicFile)} volume={musicVolume} /> : null}
+      {musicFile ? <Audio src={staticFile(musicFile)} volume={musicVolumeAt} name="Music" /> : null}
     </AbsoluteFill>
   );
 };
