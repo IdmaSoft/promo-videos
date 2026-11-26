@@ -1,4 +1,5 @@
 import { loadFont } from "@remotion/google-fonts/Nunito";
+import narrationTimings from "./narration-timings.json";
 
 export const { fontFamily } = loadFont("normal", {
   weights: ["400", "700", "800", "900"],
@@ -62,21 +63,18 @@ export const sounds = {
   madeItVoiceLen: 130,
 };
 
+export const VOICES = ["male", "female"] as const;
+export type Voice = (typeof VOICES)[number];
+
 /**
- * Narrator lines: public/gotita/narration-<lang>/<n>.mp3 (scripts/gotita/narration.py).
- * `at` = start frame; `len` = frames until the speech ends (longest of both languages), used to duck the music.
- * They sit in the gaps of the drop's voice (408-478 and 615-769).
+ * Narrator lines: public/gotita/narration-<lang>-<voice>/<n>.mp3, made by scripts/gotita/narration.py.
+ * `at` = start frame of each line. They sit in the gaps of the drop's voice (408-478 and 615-769).
  */
-export const narration = [
-  { at: 12, len: 73 }, // 1 Gotita. Cada gota cuenta.
-  { at: 99, len: 53 }, // 2 ¿Cuánta agua usas en la ducha?
-  { at: 180, len: 66 }, // 3 Calibra una vez y toca Empezar.
-  { at: 255, len: 96 }, // 4 Escucha el agua...
-  { at: 483, len: 100 }, // 5 Cada vez que cierras...
-  { at: 780, len: 117 }, // 6 Gana puntos...
-  { at: 996, len: 78 }, // 7 Sin cuentas. No graba audio.
-  { at: 1119, len: 74 }, // 8 Gotita. Ya en Google Play.
-];
+export const narrationStarts = [15, 102, 183, 258, 486, 783, 999, 1122];
+
+/** Frames from each line's start until its speech ends (generated), used to duck the music. */
+export const narrationLengths = (lang: Lang, voice: Voice): number[] =>
+  (narrationTimings as Record<string, number[]>)[`${lang}-${voice}`];
 
 type Copy = {
   name: string;

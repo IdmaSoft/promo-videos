@@ -1,9 +1,10 @@
-Narrator voice (narration-es-419/, narration-en-US/)
-=====================================================
+Narrator voice (narration-<lang>-<male|female>/)
+==================================================
 
 Made with edge-tts (Microsoft neural voices through the Edge "Read aloud" service):
-- es-419: es-CO-GonzaloNeural
-- en-US:  en-US-AndrewNeural
+- es-419: es-MX-JorgeNeural (male), es-MX-DaliaNeural (female)
+- en-US:  en-US-AndrewNeural (male), en-US-EmmaNeural (female)
+Each folder's phrases.txt lists the voice, rate, pitch and text.
 Script and text: scripts/gotita/narration.py (python scripts/gotita/narration.py).
 
 Before publishing, confirm the license for commercial use. The safe route is to generate the same

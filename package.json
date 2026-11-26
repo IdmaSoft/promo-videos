@@ -5,8 +5,8 @@
   "description": "Promo videos for IdmaSoft apps, made with Remotion",
   "scripts": {
     "studio": "remotion studio",
-    "render:gotita:es": "remotion render Gotita-es-419 out/gotita-es-419.mp4",
-    "render:gotita:en": "remotion render Gotita-en-US out/gotita-en-US.mp4",
+    "render:gotita:es": "remotion render Gotita-es-419-male out/gotita-es-419-male.mp4 && remotion render Gotita-es-419-female out/gotita-es-419-female.mp4",
+    "render:gotita:en": "remotion render Gotita-en-US-male out/gotita-en-US-male.mp4 && remotion render Gotita-en-US-female out/gotita-en-US-female.mp4",
     "render:gotita": "npm run render:gotita:es && npm run render:gotita:en"
   },
   "dependencies": {

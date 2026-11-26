@@ -24,13 +24,16 @@ import {
   musicDuckedVolume,
   musicFile,
   musicVolume,
-  narration,
+  narrationLengths,
+  narrationStarts,
   officialBadge,
   shots,
   sounds,
+  Voice,
+  VOICES,
 } from "./config";
 
-export const gotitaSchema = z.object({ lang: z.enum(LANGS) });
+export const gotitaSchema = z.object({ lang: z.enum(LANGS), voice: z.enum(VOICES) });
 type Props = z.infer<typeof gotitaSchema>;
 
 const asset = (p: string) => staticFile(`gotita/${p}`);
@@ -242,12 +245,12 @@ const Footnote: React.FC<{ text: string; duration: number }> = ({ text, duration
 };
 
 /* ---------- Music ducking: lower the music while the narrator or the drop speaks ---------- */
-const speech: [number, number][] = [
-  ...narration.map((n): [number, number] => [n.at, n.at + n.len]),
+const speechRanges = (lang: Lang, voice: Voice): [number, number][] => [
+  ...narrationLengths(lang, voice).map((len, i): [number, number] => [narrationStarts[i], narrationStarts[i] + len]),
   [sounds.leftMinutes, sounds.leftMinutes + sounds.leftMinutesLen],
   [sounds.madeItChime, sounds.madeItVoice + sounds.madeItVoiceLen],
 ];
-const musicVolumeAt = (f: number) => {
+const musicVolumeAt = (speech: [number, number][]) => (f: number) => {
   const duck = Math.max(
     0,
     ...speech.map(([a, b]) =>
@@ -258,7 +261,7 @@ const musicVolumeAt = (f: number) => {
 };
 
 /* ---------- The whole video ---------- */
-export const GotitaPromo: React.FC<Props> = ({ lang }) => {
+export const GotitaPromo: React.FC<Props> = ({ lang, voice }) => {
   const c = copy[lang];
   const at = (s: { from: number; to: number }) => ({ from: s.from, durationInFrames: len(s) });
   const shotFrom = (s: { from: number }, abs: number) => abs - s.from;
@@ -319,9 +322,9 @@ export const GotitaPromo: React.FC<Props> = ({ lang }) => {
       </Sequence>
 
       {/* Sound: narrator */}
-      {narration.map((n, i) => (
-        <Sequence key={i} from={n.at} name={`Narrator ${i + 1}`}>
-          <Audio src={asset(`narration-${lang}/${i + 1}.mp3`)} />
+      {narrationStarts.map((at, i) => (
+        <Sequence key={i} from={at} name={`Narrator ${i + 1}`}>
+          <Audio src={asset(`narration-${lang}-${voice}/${i + 1}.mp3`)} />
         </Sequence>
       ))}
       {/* Sound: the drop and the chime */}
@@ -334,7 +337,7 @@ export const GotitaPromo: React.FC<Props> = ({ lang }) => {
       <Sequence from={sounds.madeItVoice} name="Voice: made it">
         <Audio src={asset(`voice-${lang}/5-end-made-it.wav`)} />
       </Sequence>
-      {musicFile ? <Audio src={staticFile(musicFile)} volume={musicVolumeAt} name="Music" /> : null}
+      {musicFile ? <Audio src={staticFile(musicFile)} volume={musicVolumeAt(speechRanges(lang, voice))} name="Music" /> : null}
     </AbsoluteFill>
   );
 };

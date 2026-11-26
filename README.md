@@ -14,7 +14,7 @@ out/           rendered MP4s (git-ignored; upload them to YouTube)
 ```bash
 npm install
 npm run studio            # preview
-npm run render:gotita     # out/gotita-es-419.mp4 and out/gotita-en-US.mp4
+npm run render:gotita     # out/gotita-{es-419,en-US}-{male,female}.mp4 (narrator voice)
 ```
 
 Gotita settings (timing, copy, music, official Play badge) are in `src/gotita/config.ts`.

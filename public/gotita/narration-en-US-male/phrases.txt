@@ -1,0 +1,9 @@
+Voice: en-US-AndrewNeural (rate +6%, pitch +2Hz)
+1: Water Saver, every drop counts!
+2: How much water does your shower use?
+3: Calibrate once, then tap Start!
+4: It listens to the water and counts only the time it runs.
+5: And every time you turn it off, the drop tells you how much is left.
+6: Earn points, streaks and levels, and see how much water you save!
+7: No accounts, and no audio recorded.
+8: Get Water Saver on Google Play!
