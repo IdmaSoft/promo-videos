@@ -122,6 +122,8 @@ type Copy = {
   result: string;
   /** Short reward line for the 15 s ad. */
   adResult: string;
+  /** Reward chips in the ad (values the app shows in the clip). */
+  adRewards: string[];
   history: string;
   privacy: string;
   title: string;
@@ -145,6 +147,7 @@ export const copy: Record<Lang, Copy> = {
     measure: "Escucha la ducha y cuenta solo el tiempo con agua",
     result: "¡Lo lograste! Puntos, rachas y niveles",
     adResult: "¡Puntos, rachas y niveles!",
+    adRewards: ["🏆 +40 puntos", "🔥 Racha de 8", "⭐ Gota Guardiana"],
     history: "Mira cuánta agua ahorras",
     privacy: "Sin cuentas. No graba audio.",
     title: "Gotita: ahorra agua",
@@ -165,6 +168,7 @@ export const copy: Record<Lang, Copy> = {
     measure: "It listens to the water and counts only the time it runs",
     result: "You did it! Points, streaks and levels",
     adResult: "Points, streaks and levels!",
+    adRewards: ["🏆 +40 points", "🔥 8-shower streak", "⭐ Guardian Drop"],
     history: "See how much water you save",
     privacy: "No accounts. No audio recorded.",
     // Store title not confirmed yet (BRIEF section 2). Switch to "Water Saver: Shower Tracker" once it is.

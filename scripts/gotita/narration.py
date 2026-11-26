@@ -55,7 +55,7 @@ PROMO_LINES = {
 AD_LINES = {
     "es-419": [
         "¿Cuánta agua usas en la ducha?",
-        "Gotita escucha la ducha y cuenta solo el tiempo con agua.",
+        "Gotita la escucha y cuenta solo el tiempo con agua.",  # "la" = the shower in the question (no repeat)
         "Gotita, cada gota cuenta. ¡Descárgala gratis en Google Play!",
     ],
     "en-US": [
