@@ -4,11 +4,12 @@ Light, warm pop loop: F - C - Dm - Bb at 104 BPM, marimba-like arpeggio, soft pa
 bass, soft kick and shaker. Intro without drums, ending on a held F chord.
     pip install numpy
     python scripts/gotita/music.py
-    python scripts/gotita/music.py 34.5   # length in seconds (video length + 0.5)
-Writes public/gotita/music/gotita-theme.wav (44.1 kHz stereo).
+    python scripts/gotita/music.py                                   # store video: gotita-theme.wav, 34.25 s
+    python scripts/gotita/music.py --length 15.5 --intro-bars 0 --out gotita-ad.wav   # 15 s ad
+Length = video length + 0.5 s. Writes public/gotita/music/<out> (44.1 kHz stereo).
 """
+import argparse
 import pathlib
-import sys
 import wave
 
 import numpy as np
@@ -17,7 +18,13 @@ SR = 44100
 BPM = 104
 BEAT = 60 / BPM
 BAR = 4 * BEAT
-LENGTH = float(sys.argv[1]) if len(sys.argv) > 1 else 34.5
+ap = argparse.ArgumentParser()
+ap.add_argument("--length", type=float, default=34.25, help="seconds")
+ap.add_argument("--intro-bars", type=int, default=2, help="bars before the drums come in")
+ap.add_argument("--out", default="gotita-theme.wav")
+args = ap.parse_args()
+LENGTH = args.length
+INTRO = args.intro_bars
 N = int(SR * LENGTH)
 rng = np.random.default_rng(7)
 
@@ -101,8 +108,8 @@ for b in range(bars):
         add(bass(root, BAR * 0.45), start + 2 * BEAT, gain=0.42)
     for k, idx in enumerate(ARP if not final else [0]):
         add(pluck(arp[idx] + (0 if b % 8 < 4 else (12 if k == 7 else 0))), start + k * BEAT / 2,
-            pan=-0.35 if k % 2 == 0 else 0.35, gain=0.32 if b >= 1 else 0.22)
-    if 2 <= b < bars - 1:  # drums after the intro
+            pan=-0.35 if k % 2 == 0 else 0.35, gain=0.32 if b >= min(INTRO, 1) else 0.22)
+    if INTRO <= b < bars - 1:  # drums after the intro
         for beat in (0, 2):
             add(kick(), start + beat * BEAT, gain=0.55)
         for k in range(8):
@@ -116,7 +123,7 @@ mix *= (fade_in * fade_out)[:, None]
 mix = np.tanh(mix * 1.2)  # gentle glue
 mix *= 0.89 / np.max(np.abs(mix))
 
-out = pathlib.Path(__file__).resolve().parents[2] / "public" / "gotita" / "music" / "gotita-theme.wav"
+out = pathlib.Path(__file__).resolve().parents[2] / "public" / "gotita" / "music" / args.out
 out.parent.mkdir(parents=True, exist_ok=True)
 with wave.open(str(out), "wb") as w:
     w.setnchannels(2)

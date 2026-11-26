@@ -7,7 +7,10 @@
     "studio": "remotion studio",
     "render:gotita:es": "remotion render Gotita-es-419-male out/gotita-es-419-male.mp4 && remotion render Gotita-es-419-female out/gotita-es-419-female.mp4",
     "render:gotita:en": "remotion render Gotita-en-US-male out/gotita-en-US-male.mp4 && remotion render Gotita-en-US-female out/gotita-en-US-female.mp4",
-    "render:gotita": "npm run render:gotita:es && npm run render:gotita:en"
+    "render:gotita": "npm run render:gotita:es && npm run render:gotita:en",
+    "render:gotita:ad:es": "remotion render Gotita-Ad-9x16-es-419-male out/gotita-ad-9x16-es-419-male.mp4 && remotion render Gotita-Ad-9x16-es-419-female out/gotita-ad-9x16-es-419-female.mp4 && remotion render Gotita-Ad-4x5-es-419-male out/gotita-ad-4x5-es-419-male.mp4 && remotion render Gotita-Ad-4x5-es-419-female out/gotita-ad-4x5-es-419-female.mp4",
+    "render:gotita:ad:en": "remotion render Gotita-Ad-9x16-en-US-male out/gotita-ad-9x16-en-US-male.mp4 && remotion render Gotita-Ad-9x16-en-US-female out/gotita-ad-9x16-en-US-female.mp4 && remotion render Gotita-Ad-4x5-en-US-male out/gotita-ad-4x5-en-US-male.mp4 && remotion render Gotita-Ad-4x5-en-US-female out/gotita-ad-4x5-en-US-female.mp4",
+    "render:gotita:ads": "npm run render:gotita:ad:es && npm run render:gotita:ad:en"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",

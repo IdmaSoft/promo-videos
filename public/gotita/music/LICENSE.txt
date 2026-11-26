@@ -7,3 +7,7 @@ Source:  original, synthesized from code in this repository (scripts/gotita/musi
 Author:  IdmaSoft
 License: owned by IdmaSoft; free to use in IdmaSoft videos, store listings and ads.
 Regenerate: pip install numpy && python scripts/gotita/music.py
+
+Track:   gotita-ad.wav (15 s social ad version, drums from the start)
+Source:  same as above: scripts/gotita/music.py --length 15.5 --intro-bars 0 --out gotita-ad.wav
+License: owned by IdmaSoft.

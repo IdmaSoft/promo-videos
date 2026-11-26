@@ -1,0 +1,4 @@
+Voice: es-MX-DaliaNeural (rate +10%, pitch +4Hz)
+1: ¿Cuánta agua usas en la ducha?
+2: Gotita escucha la ducha y cuenta solo el tiempo con agua.
+3: Gotita, cada gota cuenta. ¡Descárgala gratis en Google Play!

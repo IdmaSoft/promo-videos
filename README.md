@@ -15,6 +15,7 @@ out/           rendered MP4s (git-ignored; upload them to YouTube)
 npm install
 npm run studio            # preview
 npm run render:gotita     # out/gotita-{es-419,en-US}-{male,female}.mp4 (narrator voice)
+npm run render:gotita:ads # 15 s Facebook/Instagram ads: out/gotita-ad-{9x16,4x5}-{lang}-{voice}.mp4
 ```
 
 Gotita settings (timing, copy, music, official Play badge) are in `src/gotita/config.ts`.

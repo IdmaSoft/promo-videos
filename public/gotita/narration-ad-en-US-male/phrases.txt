@@ -1,0 +1,4 @@
+Voice: en-US-AndrewNeural (rate +6%, pitch +2Hz)
+1: How much water does your shower use?
+2: Water Saver listens to the water and counts only the time it runs.
+3: Water Saver, every drop counts. Get it free on Google Play!

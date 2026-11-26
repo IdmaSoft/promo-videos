@@ -103,7 +103,7 @@ export const narrationLengths = (lang: Lang, voice: Voice): number[] =>
   const next = [...narrationStarts.slice(1), DURATION];
   next[3] = sounds.leftMinutes;
   next[4] = sounds.madeItVoice;
-  for (const key of Object.keys(narrationTimings)) {
+  for (const key of Object.keys(narrationTimings).filter((k) => !k.startsWith("ad-"))) {
     (narrationTimings as Record<string, number[]>)[key].forEach((len, i) => {
       if (narrationStarts[i] + len > next[i]) {
         throw new Error(`Narrator line ${i + 1} (${key}) ends at frame ${narrationStarts[i] + len}, after ${next[i]}`);
@@ -120,6 +120,8 @@ type Copy = {
   calibrate: string;
   measure: string;
   result: string;
+  /** Short reward line for the 15 s ad. */
+  adResult: string;
   history: string;
   privacy: string;
   title: string;
@@ -142,6 +144,7 @@ export const copy: Record<Lang, Copy> = {
     calibrate: "Calibra una vez y toca Empezar",
     measure: "Escucha la ducha y cuenta solo el tiempo con agua",
     result: "¡Lo lograste! Puntos, rachas y niveles",
+    adResult: "¡Puntos, rachas y niveles!",
     history: "Mira cuánta agua ahorras",
     privacy: "Sin cuentas. No graba audio.",
     title: "Gotita: ahorra agua",
@@ -161,6 +164,7 @@ export const copy: Record<Lang, Copy> = {
     calibrate: "Calibrate once, then tap Start",
     measure: "It listens to the water and counts only the time it runs",
     result: "You did it! Points, streaks and levels",
+    adResult: "Points, streaks and levels!",
     history: "See how much water you save",
     privacy: "No accounts. No audio recorded.",
     // Store title not confirmed yet (BRIEF section 2). Switch to "Water Saver: Shower Tracker" once it is.

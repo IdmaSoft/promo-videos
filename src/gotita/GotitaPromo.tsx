@@ -1,19 +1,9 @@
 import React from "react";
 import { z } from "zod";
-import {
-  AbsoluteFill,
-  Audio,
-  Img,
-  interpolate,
-  OffthreadVideo,
-  Sequence,
-  staticFile,
-  useCurrentFrame,
-} from "remotion";
+import { AbsoluteFill, Audio, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { useEnter, useExit } from "../shared/animation";
 import { BubbleBackground } from "../shared/BubbleBackground";
 import { PhoneFrame } from "../shared/PhoneFrame";
-import { PlayBadge } from "../shared/PlayBadge";
 import { BigText, Pill } from "../shared/text";
 import {
   clipFirstFrameOffset,
@@ -22,23 +12,20 @@ import {
   fontFamily,
   Lang,
   LANGS,
-  musicDuckedVolume,
   musicFile,
-  musicVolume,
   narrationLengths,
   narrationStarts,
-  officialBadge,
   phoneClips,
   shots,
   sounds,
   Voice,
   VOICES,
 } from "./config";
+import { asset, Clip, DropSays, duckedMusicVolume, EndCard } from "./parts";
 
 export const gotitaSchema = z.object({ lang: z.enum(LANGS), voice: z.enum(VOICES) });
 type Props = z.infer<typeof gotitaSchema>;
 
-const asset = (p: string) => staticFile(`gotita/${p}`);
 const len = (s: { from: number; to: number }) => s.to - s.from;
 
 // Layout
@@ -72,17 +59,7 @@ const Intro: React.FC<{ lang: Lang }> = ({ lang }) => {
   );
 };
 
-/* ---------- Clips inside the phone (frames relative to the phone Sequence) ---------- */
-const Clip: React.FC<{ src: string; trimBefore: number; playbackRate?: number }> = ({ src, trimBefore, playbackRate = 1 }) => (
-  <OffthreadVideo
-    src={src}
-    trimBefore={trimBefore}
-    playbackRate={playbackRate}
-    muted
-    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-  />
-);
-
+/* ---------- The phone, with the clips (frames relative to the phone Sequence) ---------- */
 const PhoneStage: React.FC<{ lang: Lang }> = ({ lang }) => {
   const frame = useCurrentFrame();
   const enter = useEnter(0, 16);
@@ -141,75 +118,6 @@ const Caption: React.FC<{ text: string; duration: number; step?: number; lang: L
   );
 };
 
-/** What the drop is saying, as a speech card (subtitles for muted playback). */
-const DropSays: React.FC<{ text: string; delay: number }> = ({ text, delay }) => {
-  const enter = useEnter(delay, 13);
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 20,
-        opacity: enter,
-        transform: `translateY(${interpolate(enter, [0, 1], [30, 0])}px)`,
-      }}
-    >
-      <Img src={asset("assets/drop.svg")} style={{ width: 72 }} />
-      <div
-        style={{
-          fontFamily,
-          fontWeight: 700,
-          fontSize: 40,
-          color: colors.teal,
-          background: colors.card,
-          padding: "18px 30px",
-          borderRadius: 28,
-          borderTopLeftRadius: 6,
-          boxShadow: "0 10px 24px rgba(0,76,104,0.12)",
-        }}
-      >
-        “{text}”
-      </div>
-    </div>
-  );
-};
-
-/* ---------- Shot 8: icon, title, store ---------- */
-const Outro: React.FC<{ lang: Lang }> = ({ lang }) => {
-  const icon = useEnter(0, 11);
-  return (
-    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 26 }}>
-      <Img
-        src={asset("assets/icon-512.png")}
-        style={{
-          width: 220,
-          borderRadius: 52,
-          boxShadow: "0 24px 48px rgba(0,76,104,0.25)",
-          transform: `scale(${icon})`,
-        }}
-      />
-      <BigText text={copy[lang].title} fontFamily={fontFamily} color={colors.primary} size={104} weight={900} delay={6} align="center" maxWidth={1700} />
-      <BigText text={copy[lang].tagline} fontFamily={fontFamily} color={colors.teal} size={56} delay={12} align="center" maxWidth={1700} />
-      <div style={{ opacity: useEnter(18), marginTop: 10, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
-        <PlayBadge
-          label={copy[lang].store}
-          officialBadgeFile={officialBadge[lang]}
-          fontFamily={fontFamily}
-          height={officialBadge[lang] ? 140 : 96}
-        />
-        <div style={{ fontFamily, fontWeight: 700, fontSize: 32, color: colors.primary, opacity: 0.75, marginTop: -10 }}>
-          {copy[lang].platform}
-        </div>
-      </div>
-      {officialBadge[lang] ? (
-        <div style={{ position: "absolute", bottom: 34, fontFamily, fontWeight: 400, fontSize: 22, color: colors.text, opacity: 0.6 }}>
-          {copy[lang].trademark}
-        </div>
-      ) : null}
-    </AbsoluteFill>
-  );
-};
-
 const Footnote: React.FC<{ text: string; duration: number }> = ({ text, duration }) => {
   const enter = useEnter(0);
   const exit = useExit(duration);
@@ -237,16 +145,6 @@ const speechRanges = (lang: Lang, voice: Voice): [number, number][] => [
   [sounds.leftMinutes, sounds.leftMinutes + sounds.leftMinutesLen],
   [sounds.madeItChime, sounds.madeItVoice + sounds.madeItVoiceLen],
 ];
-const musicVolumeAt = (speech: [number, number][]) => (f: number) => {
-  const duck = Math.max(
-    0,
-    ...speech.map(([a, b]) =>
-      interpolate(f, [a - 8, a, b, b + 12], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    ),
-  );
-  return musicVolume - (musicVolume - musicDuckedVolume) * duck;
-};
-
 /* ---------- The whole video ---------- */
 export const GotitaPromo: React.FC<Props> = ({ lang, voice }) => {
   const c = copy[lang];
@@ -305,7 +203,7 @@ export const GotitaPromo: React.FC<Props> = ({ lang, voice }) => {
       </Sequence>
 
       <Sequence {...at(shots.outro)} name="8 Outro">
-        <Outro lang={lang} />
+        <EndCard lang={lang} />
       </Sequence>
 
       {/* Sound: narrator */}
@@ -324,7 +222,7 @@ export const GotitaPromo: React.FC<Props> = ({ lang, voice }) => {
       <Sequence from={sounds.madeItVoice} name="Voice: made it" premountFor={30}>
         <Audio src={asset(`voice-${lang}/5-end-made-it.wav`)} />
       </Sequence>
-      {musicFile ? <Audio src={staticFile(musicFile)} volume={musicVolumeAt(speechRanges(lang, voice))} name="Music" /> : null}
+      {musicFile ? <Audio src={staticFile(musicFile)} volume={duckedMusicVolume(speechRanges(lang, voice))} name="Music" /> : null}
     </AbsoluteFill>
   );
 };
