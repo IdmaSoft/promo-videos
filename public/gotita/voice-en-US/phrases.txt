@@ -1,0 +1,6 @@
+1-intro: Hi, Sophie! Today you have 5 minutes of water. Whenever you turn it off, I'll tell you how much is left.
+2-left-3-minutes: You have 3 minutes of water left.
+3-left-less-than-a-minute: You have less than a minute of water left.
+4-used-up: Your water is used up. Finish quickly!
+5-end-made-it: You did it, Sophie! You used 11.3 liters.
+6-end-over: Sophie, a little over today: you used 16.2 liters. You'll make it tomorrow!

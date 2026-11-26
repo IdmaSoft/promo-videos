@@ -1,0 +1,6 @@
+1-intro: ¡Hola, Sofía! Hoy tienes 5 minutos de agua. Cada que cierres, te diré cuánta te queda.
+2-left-3-minutes: Te quedan 3 minutos de agua.
+3-left-less-than-a-minute: Te queda menos de un minuto de agua.
+4-used-up: Se acabó tu agua. ¡Termina rapidito!
+5-end-made-it: ¡Lo lograste, Sofía! Usaste 11.3 litros.
+6-end-over: Sofía, hoy te pasaste un poquito: usaste 16.2 litros. ¡Mañana lo logras!
