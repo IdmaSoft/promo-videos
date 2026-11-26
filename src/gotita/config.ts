@@ -9,7 +9,7 @@ export const { fontFamily } = loadFont("normal", {
 export const FPS = 30;
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
-export const DURATION = 1020; // 34 s: the picture follows the voices, with short gaps between lines
+export const DURATION = 1012; // ~34 s: the picture follows the voices, with short gaps between lines
 
 /** Brand colors (docs/gotita/BRIEF.md section 6). */
 export const colors = {
@@ -51,28 +51,37 @@ export const shots = {
   question: { from: 80, to: 150 }, // 2: tour 0-2.3
   calibrate: { from: 150, to: 225 }, // 3: tour 2.3-4.7 (presses Empezar)
   measure: { from: 225, to: 507 }, // 4: tour 4.7-15.6 (sped up to the pause, then 1x)
-  result: { from: 507, to: 684 }, // 5: tour 20-25.9
-  history: { from: 684, to: 814 }, // 6: tour 28.8-33.1
-  privacy: { from: 814, to: 892 }, // 7: welcome 7.1-9.7, the padlock page
-  outro: { from: 892, to: 1020 }, // 8: icon + title + store
+  result: { from: 507, to: 676 }, // 5: tour 20.43-26.1
+  history: { from: 676, to: 806 }, // 6: tour 29.5-33.8
+  privacy: { from: 806, to: 884 }, // 7: welcome 7.1-9.7, the padlock page
+  outro: { from: 884, to: 1012 }, // 8: icon + title + store
 };
 
-/** What the phone shows, in absolute frames. trimBefore is in source frames (30 fps). */
+/**
+ * The tour and welcome clips start at 0.066 s, so source frame n plays at time (n + 2) / 30.
+ * phoneClips use frame numbers as a frame-by-frame player shows them; this offset is added when seeking.
+ */
+export const clipFirstFrameOffset = 2;
+
+/**
+ * What the phone shows, in absolute frames. trimBefore is the source frame number (30 fps).
+ * Each clip starts on a settled screen: no half-finished screen changes or lists still loading at a cut.
+ */
 export const phoneClips: { from: number; to: number; clip: "tour" | "welcome"; trimBefore: number; playbackRate: number }[] = [
   { from: 80, to: 225, clip: "tour", trimBefore: 0, playbackRate: 141 / 145 }, // home → Empezar
-  { from: 225, to: 336, clip: "tour", trimBefore: 141, playbackRate: 157 / 111 }, // measuring, up to the pause
+  { from: 225, to: 336, clip: "tour", trimBefore: 143, playbackRate: 155 / 111 }, // measuring (starts at 142 es, 143 en), up to the pause
   { from: 336, to: 507, clip: "tour", trimBefore: 298, playbackRate: 1 }, // pause (tour 9.93) and water again
-  { from: 507, to: 684, clip: "tour", trimBefore: 600, playbackRate: 1 }, // result
-  { from: 684, to: 814, clip: "tour", trimBefore: 864, playbackRate: 1 }, // My showers, scrolling
-  { from: 814, to: 892, clip: "welcome", trimBefore: 213, playbackRate: 1 }, // privacy promise with the padlock
+  { from: 507, to: 676, clip: "tour", trimBefore: 615, playbackRate: 1 }, // result (screen appears at 615)
+  { from: 676, to: 806, clip: "tour", trimBefore: 885, playbackRate: 1 }, // My showers (list loaded at 884), scrolling
+  { from: 806, to: 884, clip: "welcome", trimBefore: 213, playbackRate: 1 }, // privacy promise with the padlock
 ];
 
 /** Absolute frames for the drop's voice and the chime. */
 export const sounds = {
   leftMinutes: 336, // drop voice 2, as the water stops (tour 9.93)
   leftMinutesLen: 70,
-  madeItChime: 522, // celebration appears (tour 20.5)
-  madeItVoice: 546, // drop voice 5
+  madeItChime: 512, // the celebrating drop pops in (tour 20.6)
+  madeItVoice: 536, // drop voice 5
   madeItVoiceLen: 130,
 };
 
@@ -81,9 +90,9 @@ export type Voice = (typeof VOICES)[number];
 
 /**
  * Narrator lines: public/gotita/narration-<lang>-<voice>/<n>.mp3, made by scripts/gotita/narration.py.
- * Start frame of each line. They sit in the gaps of the drop's voice (336-406 and 522-676).
+ * Start frame of each line. They sit in the gaps of the drop's voice (336-406 and 512-666).
  */
-export const narrationStarts = [12, 84, 154, 228, 414, 688, 817, 895];
+export const narrationStarts = [12, 84, 154, 228, 414, 676, 809, 887];
 
 /** Frames from each line's start until its speech ends (generated), used to duck the music. */
 export const narrationLengths = (lang: Lang, voice: Voice): number[] =>

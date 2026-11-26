@@ -16,6 +16,7 @@ import { PhoneFrame } from "../shared/PhoneFrame";
 import { PlayBadge } from "../shared/PlayBadge";
 import { BigText, Pill } from "../shared/text";
 import {
+  clipFirstFrameOffset,
   colors,
   copy,
   fontFamily,
@@ -99,10 +100,11 @@ const PhoneStage: React.FC<{ lang: Lang }> = ({ lang }) => {
           opacity: exit,
         }}
       >
-        <PhoneFrame screenWidth={SCREEN_W}>
+        <PhoneFrame screenWidth={SCREEN_W} screenColor={colors.background}>
           {phoneClips.map((c, i) => (
-            <Sequence key={i} from={c.from - shots.question.from} durationInFrames={c.to - c.from}>
-              <Clip src={asset(`clips/${lang}-${c.clip}.mp4`)} trimBefore={c.trimBefore} playbackRate={c.playbackRate} />
+            // premountFor: load and seek each clip 1 s early, so the preview does not flash at the cuts
+            <Sequence key={i} from={c.from - shots.question.from} durationInFrames={c.to - c.from} premountFor={30}>
+              <Clip src={asset(`clips/${lang}-${c.clip}.mp4`)} trimBefore={c.trimBefore + clipFirstFrameOffset} playbackRate={c.playbackRate} />
             </Sequence>
           ))}
         </PhoneFrame>

@@ -8,6 +8,8 @@ type Props = {
   bezel?: number;
   radius?: number;
   bodyColor?: string;
+  /** Screen color behind the content (shows if a clip is not ready yet). Use the app's background. */
+  screenColor?: string;
   style?: React.CSSProperties;
   children: React.ReactNode;
 };
@@ -19,6 +21,7 @@ export const PhoneFrame: React.FC<Props> = ({
   bezel = 14,
   radius = 58,
   bodyColor = "#1B2328",
+  screenColor = "#000",
   style,
   children,
 }) => {
@@ -48,7 +51,7 @@ export const PhoneFrame: React.FC<Props> = ({
           height: screenHeight,
           borderRadius: radius - bezel,
           overflow: "hidden",
-          background: "#000",
+          background: screenColor,
         }}
       >
         {children}
