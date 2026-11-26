@@ -28,7 +28,7 @@ LINES = {
         "¡Gotita, cada gota cuenta!",
         "¿Cuánta agua usas en la ducha?",
         "¡Calibra una vez y toca Empezar!",
-        "Escucha la ducha y cuenta solo el tiempo con agua.",
+        "Gotita escucha la ducha y cuenta solo el tiempo con agua.",
         "Y cada vez que cierras, la gota te dice cuánta te queda.",
         "¡Gana puntos, rachas y niveles, y mira cuánta agua ahorras!",
         "Sin cuentas y sin grabar audio.",

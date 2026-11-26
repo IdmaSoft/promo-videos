@@ -310,18 +310,18 @@ export const GotitaPromo: React.FC<Props> = ({ lang, voice }) => {
 
       {/* Sound: narrator */}
       {narrationStarts.map((at, i) => (
-        <Sequence key={i} from={at} name={`Narrator ${i + 1}`}>
+        <Sequence key={i} from={at} name={`Narrator ${i + 1}`} premountFor={30}>
           <Audio src={asset(`narration-${lang}-${voice}/${i + 1}.mp3`)} />
         </Sequence>
       ))}
       {/* Sound: the drop and the chime */}
-      <Sequence from={sounds.leftMinutes} name="Voice: 3 minutes left">
+      <Sequence from={sounds.leftMinutes} name="Voice: 3 minutes left" premountFor={30}>
         <Audio src={asset(`voice-${lang}/2-left-3-minutes.wav`)} />
       </Sequence>
-      <Sequence from={sounds.madeItChime} name="Chime: made it">
+      <Sequence from={sounds.madeItChime} name="Chime: made it" premountFor={30}>
         <Audio src={asset("chimes/made_it.wav")} volume={0.8} />
       </Sequence>
-      <Sequence from={sounds.madeItVoice} name="Voice: made it">
+      <Sequence from={sounds.madeItVoice} name="Voice: made it" premountFor={30}>
         <Audio src={asset(`voice-${lang}/5-end-made-it.wav`)} />
       </Sequence>
       {musicFile ? <Audio src={staticFile(musicFile)} volume={musicVolumeAt(speechRanges(lang, voice))} name="Music" /> : null}
