@@ -30,13 +30,10 @@ export const colors = {
 export const musicFile: string | null = null;
 export const musicVolume = 0.18;
 
-/**
- * Google's official Play badge per language (path inside public/), only after the public launch.
- * null = the "coming soon" text pill.
- */
+/** Google's official Play badge per language (path inside public/). null = text pill. */
 export const officialBadge: Record<Lang, string | null> = {
-  "es-419": null,
-  "en-US": null,
+  "es-419": "shared/google-play/badge-es-419.png",
+  "en-US": "shared/google-play/badge-en-US.png",
 };
 
 export const LANGS = ["es-419", "en-US"] as const;
@@ -74,6 +71,7 @@ type Copy = {
   privacy: string;
   title: string;
   store: string;
+  trademark: string;
   platform: string;
   spedUp: string;
   approx: string;
@@ -94,7 +92,8 @@ export const copy: Record<Lang, Copy> = {
     history: "Mira cuánta agua ahorras",
     privacy: "Sin cuentas. No graba audio.",
     title: "Gotita: ahorra agua",
-    store: "Muy pronto en Google Play",
+    store: "Disponible en Google Play",
+    trademark: "Google Play y el logotipo de Google Play son marcas de Google LLC.",
     platform: "Gratis · Solo Android por ahora",
     spedUp: "⏩ Video acelerado",
     approx: "Los tiempos y litros son aproximados.",
@@ -113,7 +112,8 @@ export const copy: Record<Lang, Copy> = {
     privacy: "No accounts. No audio recorded.",
     // Store title not confirmed yet (BRIEF section 2). Switch to "Water Saver: Shower Tracker" once it is.
     title: "Water Saver: save water",
-    store: "Coming soon to Google Play",
+    store: "Get it on Google Play",
+    trademark: "Google Play and the Google Play logo are trademarks of Google LLC.",
     platform: "Free · Android only for now",
     spedUp: "⏩ Sped up",
     approx: "Times and liters are approximate.",

@@ -199,9 +199,21 @@ const Outro: React.FC<{ lang: Lang }> = ({ lang }) => {
       <BigText text={copy[lang].title} fontFamily={fontFamily} color={colors.primary} size={104} weight={900} delay={6} align="center" maxWidth={1700} />
       <BigText text={copy[lang].tagline} fontFamily={fontFamily} color={colors.teal} size={56} delay={12} align="center" maxWidth={1700} />
       <div style={{ opacity: useEnter(18), marginTop: 10, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
-        <PlayBadge label={copy[lang].store} officialBadgeFile={officialBadge[lang]} fontFamily={fontFamily} />
-        <div style={{ fontFamily, fontWeight: 700, fontSize: 32, color: colors.primary, opacity: 0.75 }}>{copy[lang].platform}</div>
+        <PlayBadge
+          label={copy[lang].store}
+          officialBadgeFile={officialBadge[lang]}
+          fontFamily={fontFamily}
+          height={officialBadge[lang] ? 140 : 96}
+        />
+        <div style={{ fontFamily, fontWeight: 700, fontSize: 32, color: colors.primary, opacity: 0.75, marginTop: -10 }}>
+          {copy[lang].platform}
+        </div>
       </div>
+      {officialBadge[lang] ? (
+        <div style={{ position: "absolute", bottom: 34, fontFamily, fontWeight: 400, fontSize: 22, color: colors.text, opacity: 0.6 }}>
+          {copy[lang].trademark}
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };
