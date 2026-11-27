@@ -43,7 +43,7 @@ export const LANGS = ["es-419", "en-US"] as const;
 export type Lang = (typeof LANGS)[number];
 
 /**
- * Shot boundaries in frames (storyboard: docs/gotita/video/README.md section 5).
+ * Shot boundaries in frames (scenes: docs/gotita/VIDEO.md section 3).
  * Timed to the voices: each narrator line starts about 0.3 s after the previous voice ends.
  */
 export const shots = {

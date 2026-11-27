@@ -1,7 +1,7 @@
-# Landing page brief: Gotita / Water Saver
+# Brief: Gotita / Water Saver
 
-Everything a separate landing-page project needs, taken from the Android app's code and store kit
-(2026-11-25, version 1.0). Copy this folder (`BRIEF.md` + `assets/`) into the new project.
+Product facts for the promo videos and ads (also usable for a landing page), taken from the Android app's code and
+store kit (2026-11-25, version 1.0). Files named here live in `public/gotita/`.
 
 ## 1. The product in one paragraph
 
@@ -107,7 +107,7 @@ Dark mode (optional): primary `#7BD0FF`, background `#0F1417`, card `#1B252B`, t
 **Font:** **Nunito** (Google Fonts, weights 400-800). In Next.js: `next/font/google`.
 **Shapes:** big rounded corners (24-32 px), pill buttons, soft shadows, lots of air.
 
-## 7. Assets (`assets/`)
+## 7. Assets (`public/gotita/assets/`)
 
 | File | What it is |
 |---|---|
@@ -127,22 +127,22 @@ Screenshots, in order:
 
 Best hero picks: 1 (Home) and 3 (Result). Show them inside a phone frame.
 
-For a promo video: `video/README.md` (screen recordings of the real app, the drop's voice, the chimes and the Google Play video rules).
+For the promo videos and ads: `VIDEO.md` (screen recordings of the real app, the drop's voice, the chimes, scenes and publishing rules).
 
 ## 8. Links and legal
 
 | What | Value |
 |---|---|
-| Google Play (after the public launch) | `https://play.google.com/store/apps/details?id=com.idmasoft.watersaver` |
-| Closed test (now, only invited testers) | `https://play.google.com/apps/testing/com.idmasoft.watersaver` |
+| Type | Android app |
+| Google Play (live) | `https://play.google.com/store/apps/details?id=com.idmasoft.watersaver` |
+| Call to action | "Disponible en Google Play" / "Get it on Google Play" (official badge) |
 | Privacy policy (es + en) | `https://idmasoft.github.io/privacy-policy/water-saver/` |
 | Contact | `idmasoft.dev@gmail.com` |
 | Developer site | `https://idmasoft.com` |
 
 - **Google Play badge:** download the official one from Google's badge page, in Spanish and English; follow its rules
   (do not change colors, keep the clear space, add "Google Play y el logotipo de Google Play son marcas de Google LLC.").
-- Until the public launch, the button should not link to the store page (it is not visible to the public); use
-  "Muy pronto en Google Play" / "Coming soon to Google Play", or a sign-up for the test.
+- The app is live (since 2026-11-26): link the badge to the store page.
 - Footer: "© 2026 IdmaSoft", the privacy link and the contact email.
 
 ## 9. SEO and sharing

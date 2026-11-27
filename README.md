@@ -7,7 +7,7 @@ each app lives in `src/<app>`, shared pieces (phone frame, Play badge, text styl
 src/shared/    PhoneFrame, PlayBadge, BigText/Pill, BubbleBackground, animation helpers
 src/gotita/    Gotita / Water Saver promo (es-419 and en-US, language is a prop)
 public/gotita/ clips, drop voice, chimes, assets, music/LICENSE.txt
-docs/gotita/   BRIEF.md and video/README.md (storyboards, claims rules)
+docs/gotita/   BRIEF.md (product, names, claims) and VIDEO.md (sources, scenes, publishing)
 out/           rendered MP4s (git-ignored; upload them to YouTube)
 ```
 
@@ -19,4 +19,6 @@ npm run render:gotita:ads # 15 s Facebook/Instagram ads: out/gotita-ad-{9x16,4x5
 ```
 
 Gotita settings (timing, copy, music, official Play badge) are in `src/gotita/config.ts`.
-To add an app: create `src/<app>/index.tsx` that exports its `<Composition>`s and add it to `src/Root.tsx`.
+To add a project (app or website): copy `docs/_template/` to `docs/<project>/` and fill `BRIEF.md` and `VIDEO.md`,
+then create `src/<project>/index.tsx` that exports its `<Composition>`s and add it to `src/Root.tsx`.
+Repo rules for Claude are in `CLAUDE.md`.
